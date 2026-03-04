@@ -4,15 +4,14 @@ import re
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
 
-# -------------------------------
-# Load Saved Model & Vectorizer
-# -------------------------------
+
+# loading saved model and vectorizer
 model = joblib.load("spam_model.pkl")
 tfidf = joblib.load("vectorizer.pkl")
 
-# -------------------------------
-# Text Cleaning Setup
-# -------------------------------
+
+# Text Cleaning 
+
 ps = PorterStemmer()
 stop_words = set(stopwords.words('english'))
 
@@ -29,9 +28,9 @@ def predict_spam(message):
     result = model.predict(vector)[0]
     return "🚨 Spam" if result == 1 else "✅ Not Spam"
 
-# -------------------------------
-# Streamlit UI
-# -------------------------------
+
+# using Streamlit for UI
+
 st.set_page_config(page_title="Spam Detector", page_icon="📩")
 
 st.title("📩 SMS & Email Spam Classifier")
